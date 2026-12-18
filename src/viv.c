@@ -6013,6 +6013,10 @@ debug_printf("FIND next\n");
 							fd.dwReserved0 = 0;
 							fd.dwReserved1 = 0;
 							
+							// compare using the full path, like _viv_current_fd.
+							string_path_combine(search_wbuf,path_wbuf,fd.cFileName);
+							string_copy(fd.cFileName,search_wbuf);
+							
 							compare_ret = _viv_fd_compare(&fd,_viv_current_fd);
 
 							if (compare_ret != 0)
@@ -6023,8 +6027,6 @@ debug_printf("FIND next\n");
 									{
 										if ((!got_best) || (_viv_fd_compare(&fd,&best_fd) > 0))
 										{
-											string_path_combine(search_wbuf,path_wbuf,fd.cFileName);
-											string_copy(fd.cFileName,search_wbuf);
 											os_copy_memory(&best_fd,&fd,sizeof(WIN32_FIND_DATA));
 											got_best = 1;
 										}
@@ -6036,8 +6038,6 @@ debug_printf("FIND next\n");
 									{
 										if ((!got_best) || (_viv_fd_compare(&fd,&best_fd) < 0))
 										{
-											string_path_combine(search_wbuf,path_wbuf,fd.cFileName);
-											string_copy(fd.cFileName,search_wbuf);
 											os_copy_memory(&best_fd,&fd,sizeof(WIN32_FIND_DATA));
 											got_best = 1;
 										}
@@ -6050,8 +6050,6 @@ debug_printf("FIND next\n");
 							{
 								if ((!got_start) || (_viv_fd_compare(&fd,&start_fd) > 0))
 								{
-									string_path_combine(search_wbuf,path_wbuf,fd.cFileName);
-									string_copy(fd.cFileName,search_wbuf);
 									os_copy_memory(&start_fd,&fd,sizeof(WIN32_FIND_DATA));
 									
 									got_start = 1;
@@ -6061,8 +6059,6 @@ debug_printf("FIND next\n");
 							{
 								if ((!got_start) || (_viv_fd_compare(&fd,&start_fd) < 0))
 								{
-									string_path_combine(search_wbuf,path_wbuf,fd.cFileName);
-									string_copy(fd.cFileName,search_wbuf);
 									os_copy_memory(&start_fd,&fd,sizeof(WIN32_FIND_DATA));
 									got_start = 1;
 								}
@@ -6209,12 +6205,14 @@ static void _viv_home(int end,int is_preload)
 						fd.dwReserved0 = 0;
 						fd.dwReserved1 = 0;
 						
+						// compare using the full path, like best_fd.
+						string_path_combine(search_wbuf,path_wbuf,fd.cFileName);
+						string_copy(fd.cFileName,search_wbuf);
+						
 						if (end)
 						{
 							if ((!got_best) || (_viv_fd_compare(&fd,&best_fd) > 0))
 							{
-								string_path_combine(search_wbuf,path_wbuf,fd.cFileName);
-								string_copy(fd.cFileName,search_wbuf);
 								os_copy_memory(&best_fd,&fd,sizeof(WIN32_FIND_DATA));
 								got_best = 1;
 							}
@@ -6223,8 +6221,6 @@ static void _viv_home(int end,int is_preload)
 						{
 							if ((!got_best) || (_viv_fd_compare(&fd,&best_fd) < 0))
 							{
-								string_path_combine(search_wbuf,path_wbuf,fd.cFileName);
-								string_copy(fd.cFileName,search_wbuf);
 								os_copy_memory(&best_fd,&fd,sizeof(WIN32_FIND_DATA));
 								got_best = 1;
 							}		
